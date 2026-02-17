@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Notification Tracker</title>
+  <style>
+    /* KodNest Premium Build System — Tokens */
+    :root {
+      --kn-background: #F7F6F3;
+      --kn-text: #111111;
+      --kn-accent: #8B0000;
+      --kn-success: #4A6B4A;
+      --kn-warning: #8B6914;
+      --kn-text-muted: #111111;
+      --kn-border: rgba(17, 17, 17, 0.12);
+      --kn-focus-ring: #8B0000;
+      --kn-font-serif: "Georgia", "Times New Roman", serif;
+      --kn-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --kn-heading-size: 2.25rem;
+      --kn-heading-weight: 600;
+      --kn-heading-line: 1.25;
+      --kn-heading-spacing: 0.02em;
+      --kn-body-size: 1.0625rem;
+      --kn-body-size-lg: 1.125rem;
+      --kn-body-line: 1.65;
+      --kn-body-line-lg: 1.75;
+      --kn-text-max-width: 720px;
+      --kn-space-1: 8px;
+      --kn-space-2: 16px;
+      --kn-space-3: 24px;
+      --kn-space-4: 40px;
+      --kn-space-5: 64px;
+      --kn-topbar-height: 56px;
+      --kn-content-max-width: 1200px;
+      --kn-radius: 6px;
+      --kn-transition: 150ms ease-in-out;
+    }
+
+    /* Base & Typography */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      background: var(--kn-background);
+      color: var(--kn-text);
+      font-family: var(--kn-font-sans);
+      font-size: var(--kn-body-size);
+      line-height: var(--kn-body-line);
+    }
+    .kn-heading {
+      font-family: var(--kn-font-serif);
+      font-size: var(--kn-heading-size);
+      font-weight: var(--kn-heading-weight);
+      line-height: var(--kn-heading-line);
+      letter-spacing: var(--kn-heading-spacing);
+      margin: 0 0 var(--kn-space-2);
+    }
+    .kn-subtext {
+      font-family: var(--kn-font-sans);
+      font-size: var(--kn-body-size);
+      line-height: var(--kn-body-line);
+      color: var(--kn-text);
+      margin: 0;
+    }
+    :focus-visible {
+      outline: 2px solid var(--kn-focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* App Layout */
+    #root { min-height: 100vh; }
+    .kn-app {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navigation */
+    .kn-tracker-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--kn-space-2);
+      min-height: var(--kn-topbar-height);
+      padding: 0 var(--kn-space-3);
+      border-bottom: 1px solid var(--kn-border);
+      background: var(--kn-background);
+    }
+    .kn-tracker-nav__brand {
+      font-family: var(--kn-font-sans);
+      font-size: var(--kn-body-size);
+      font-weight: 500;
+      color: var(--kn-text);
+      text-decoration: none;
+      transition: color var(--kn-transition);
+    }
+    .kn-tracker-nav__brand:hover {
+      color: var(--kn-accent);
+    }
+    .kn-tracker-nav__menu {
+      display: flex;
+      align-items: center;
+      gap: var(--kn-space-3);
+    }
+    .kn-tracker-nav__link {
+      font-family: var(--kn-font-sans);
+      font-size: var(--kn-body-size);
+      font-weight: 500;
+      color: var(--kn-text);
+      text-decoration: none;
+      padding: var(--kn-space-1) 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color var(--kn-transition), color var(--kn-transition);
+    }
+    .kn-tracker-nav__link:hover {
+      color: var(--kn-accent);
+    }
+    .kn-tracker-nav__link.active {
+      color: var(--kn-accent);
+      border-bottom-color: var(--kn-accent);
+    }
+    .kn-tracker-nav__toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--kn-border);
+      border-radius: var(--kn-radius);
+      background: var(--kn-background);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      transition: border-color var(--kn-transition);
+    }
+    .kn-tracker-nav__toggle:hover {
+      border-color: var(--kn-text);
+    }
+    .kn-tracker-nav__toggle-icon {
+      width: 20px;
+      height: 2px;
+      background: var(--kn-text);
+      box-shadow: 0 -6px 0 var(--kn-text), 0 6px 0 var(--kn-text);
+    }
+
+    /* Buttons (from design system) */
+    .kn-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 var(--kn-space-2);
+      font-family: var(--kn-font-sans);
+      font-size: var(--kn-body-size);
+      font-weight: 500;
+      border-radius: var(--kn-radius);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color var(--kn-transition), border-color var(--kn-transition), color var(--kn-transition);
+      text-decoration: none;
+    }
+    .kn-btn--primary {
+      background: var(--kn-accent);
+      color: var(--kn-background);
+      border-color: var(--kn-accent);
+    }
+    .kn-btn--primary:hover {
+      background: #6d0000;
+      border-color: #6d0000;
+    }
+    .kn-btn--secondary {
+      background: transparent;
+      color: var(--kn-text);
+      border-color: var(--kn-border);
+    }
+
+    /* Main Content */
+    .kn-tracker-main {
+      flex: 1;
+      max-width: var(--kn-content-max-width);
+      width: 100%;
+      margin: 0 auto;
+      padding: var(--kn-space-5) var(--kn-space-3);
+    }
+    .kn-tracker-placeholder {
+      max-width: var(--kn-text-max-width);
+    }
+    .kn-tracker-placeholder__subtext {
+      opacity: 0.85;
+      margin-top: var(--kn-space-1);
+    }
+    .kn-landing-actions {
+      margin-top: var(--kn-space-3);
+    }
+
+    /* Settings form layout */
+    .kn-settings-form {
+      margin-top: var(--kn-space-3);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--kn-space-2);
+      max-width: 720px;
+    }
+    .kn-settings-field {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+    .kn-settings-field label {
+      display: block;
+      margin-bottom: var(--kn-space-1);
+      font-size: 0.95rem;
+    }
+    .kn-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 var(--kn-space-2);
+      font-family: var(--kn-font-sans);
+      font-size: var(--kn-body-size);
+      color: var(--kn-text);
+      background: var(--kn-background);
+      border: 1px solid var(--kn-border);
+      border-radius: var(--kn-radius);
+    }
+    select.kn-input {
+      height: 44px;
+    }
+    .kn-input--multiline {
+      height: auto;
+      min-height: 80px;
+      padding-top: var(--kn-space-2);
+      padding-bottom: var(--kn-space-2);
+    }
+    .kn-settings-inline-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--kn-space-1);
+    }
+    .kn-settings-inline-options label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    /* Slider label */
+    .kn-slider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--kn-space-2);
+    }
+    .kn-slider-row span {
+      font-size: 0.95rem;
+    }
+
+    /* Empty states & banner */
+    .kn-empty-state {
+      margin-top: var(--kn-space-3);
+      padding: var(--kn-space-4);
+      border: 1px solid var(--kn-border);
+      border-radius: var(--kn-radius);
+      background: var(--kn-background);
+    }
+    .kn-empty-state__title {
+      font-family: var(--kn-font-sans);
+      font-size: var(--kn-body-size-lg);
+      font-weight: 500;
+      margin: 0 0 var(--kn-space-1);
+    }
+    .kn-empty-state__body {
+      margin: 0;
+    }
+    .kn-empty-state--banner {
+      margin-top: var(--kn-space-2);
+      padding: var(--kn-space-2) var(--kn-space-3);
+    }
+
+    /* Job list & cards */
+    .kn-job-list {
+      margin-top: var(--kn-space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--kn-space-3);
+    }
+    .kn-job-card {
+      border: 1px solid var(--kn-border);
+      border-radius: var(--kn-radius);
+      padding: var(--kn-space-3);
+      background: var(--kn-background);
+    }
+    .kn-job-card__header {
+      margin-bottom: var(--kn-space-1);
+    }
+    .kn-job-card__company {
+      opacity: 0.9;
+    }
+    .kn-job-card__meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--kn-space-2);
+      margin-bottom: var(--kn-space-1);
+    }
+    .kn-job-card__salary {
+      margin-top: 0;
+      opacity: 0.9;
+    }
+    .kn-job-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--kn-space-2);
+      margin-top: var(--kn-space-1);
+    }
+    .kn-job-card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--kn-space-1);
+      margin-top: var(--kn-space-2);
+    }
+    .kn-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--kn-radius);
+      border: 1px solid var(--kn-border);
+      font-size: 0.8rem;
+    }
+
+    /* Match score badge */
+    .kn-match-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--kn-radius);
+      border: 1px solid var(--kn-border);
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+    .kn-match-badge--high {
+      color: var(--kn-success);
+      border-color: var(--kn-success);
+    }
+    .kn-match-badge--medium {
+      color: var(--kn-warning);
+      border-color: var(--kn-warning);
+    }
+    .kn-match-badge--neutral {
+      color: var(--kn-text);
+      border-color: var(--kn-border);
+    }
+    .kn-match-badge--low {
+      color: rgba(17, 17, 17, 0.6);
+      border-color: var(--kn-border);
+    }
+
+    /* Digest layout */
+    .kn-digest-card {
+      margin-top: var(--kn-space-3);
+      padding: var(--kn-space-4);
+      border-radius: var(--kn-radius);
+      border: 1px solid var(--kn-border);
+      background: #ffffff;
+      max-width: var(--kn-text-max-width);
+    }
+    .kn-digest-header {
+      margin-bottom: var(--kn-space-2);
+    }
+    .kn-digest-subtext {
+      opacity: 0.9;
+    }
+    .kn-digest-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--kn-space-1);
+      margin-top: var(--kn-space-2);
+    }
+    .kn-digest-list {
+      margin-top: var(--kn-space-3);
+      border-top: 1px solid var(--kn-border);
+    }
+    .kn-digest-item {
+      padding: var(--kn-space-2) 0;
+      border-bottom: 1px solid var(--kn-border);
+    }
+    .kn-digest-item__title {
+      font-weight: 500;
+      margin: 0 0 4px;
+    }
+    .kn-digest-item__meta {
+      margin: 0 0 4px;
+      opacity: 0.9;
+    }
+    .kn-digest-footer {
+      margin-top: var(--kn-space-3);
+    }
+    .kn-digest-note {
+      margin-top: var(--kn-space-1);
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    /* Job status badge + controls */
+    .kn-job-card__status-row {
+      margin-top: var(--kn-space-1);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--kn-space-2);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .kn-status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--kn-radius);
+      border: 1px solid var(--kn-border);
+      font-size: 0.8rem;
+    }
+    .kn-status-badge--not-applied {
+      color: rgba(17, 17, 17, 0.8);
+      border-color: var(--kn-border);
+    }
+    .kn-status-badge--applied {
+      color: #1e4f7b;
+      border-color: #1e4f7b;
+    }
+    .kn-status-badge--rejected {
+      color: var(--kn-accent);
+      border-color: var(--kn-accent);
+    }
+    .kn-status-badge--selected {
+      color: var(--kn-success);
+      border-color: var(--kn-success);
+    }
+    .kn-status-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .kn-status-button {
+      padding: 4px 8px;
+      border-radius: var(--kn-radius);
+      border: 1px solid var(--kn-border);
+      background: var(--kn-background);
+      font-family: var(--kn-font-sans);
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .kn-status-button:hover {
+      border-color: var(--kn-text);
+    }
+
+    /* Toast */
+    .kn-toast {
+      position: fixed;
+      right: var(--kn-space-3);
+      bottom: var(--kn-space-3);
+      padding: var(--kn-space-2) var(--kn-space-3);
+      border-radius: var(--kn-radius);
+      border: 1px solid var(--kn-border);
+      background: #ffffff;
+      font-family: var(--kn-font-sans);
+      font-size: 0.9rem;
+      color: var(--kn-text);
+      z-index: 9999;
+    }
+
+    /* Test checklist */
+    .kn-test-summary {
+      margin-bottom: var(--kn-space-2);
+      font-family: var(--kn-font-sans);
+      font-size: var(--kn-body-size-lg);
+      font-weight: 500;
+    }
+    .kn-test-warning {
+      margin-bottom: var(--kn-space-3);
+      padding: var(--kn-space-2) var(--kn-space-3);
+      border: 1px solid var(--kn-warning);
+      border-radius: var(--kn-radius);
+      color: var(--kn-text);
+      font-size: var(--kn-body-size);
+    }
+    .kn-test-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--kn-space-2);
+    }
+    .kn-test-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--kn-space-2);
+    }
+    .kn-test-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--kn-accent);
+      cursor: pointer;
+    }
+    .kn-test-item label {
+      flex: 1;
+      cursor: pointer;
+      font-size: var(--kn-body-size);
+    }
+    .kn-test-tooltip {
+      font-size: 0.8rem;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+    .kn-test-reset {
+      margin-top: var(--kn-space-3);
+    }
+    .kn-ship-locked {
+      padding: var(--kn-space-4);
+      border: 1px solid var(--kn-border);
+      border-radius: var(--kn-radius);
+      text-align: center;
+    }
+    .kn-ship-unlocked {
+      padding: var(--kn-space-4);
+      border: 1px solid var(--kn-success);
+      border-radius: var(--kn-radius);
+      text-align: center;
+    }
+
+    /* Proof page */
+    .kn-proof-title {
+      font-size: 1.5rem;
+      margin-bottom: var(--kn-space-3);
+    }
+    .kn-proof-section {
+      margin-bottom: var(--kn-space-4);
+    }
+    .kn-proof-section h2 {
+      font-family: var(--kn-font-sans);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0 0 var(--kn-space-2);
+    }
+    .kn-proof-steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .kn-proof-steps li {
+      display: flex;
+      align-items: center;
+      gap: var(--kn-space-1);
+      padding: var(--kn-space-1) 0;
+      font-size: var(--kn-body-size);
+    }
+    .kn-proof-steps li .kn-proof-step-done { color: var(--kn-success); }
+    .kn-proof-steps li .kn-proof-step-pending { color: rgba(17,17,17,0.5); }
+    .kn-proof-input-error { font-size: 0.8rem; color: var(--kn-accent); margin-top: 4px; }
+    .kn-proof-status-badge { margin-bottom: var(--kn-space-3); }
+    .kn-proof-status-badge--shipped { color: var(--kn-success); border-color: var(--kn-success); }
+    .kn-proof-status-badge--progress { color: var(--kn-warning); border-color: var(--kn-warning); }
+    .kn-proof-status-badge--not-started { color: var(--kn-text); border-color: var(--kn-border); }
+    .kn-proof-shipped-msg { margin-top: var(--kn-space-3); padding: var(--kn-space-2); font-size: var(--kn-body-size); color: var(--kn-success); }
+
+    /* Mobile Navigation */
+    @media (max-width: 768px) {
+      .kn-tracker-nav__toggle {
+        display: flex;
+      }
+      .kn-tracker-nav__menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding: var(--kn-space-2) 0;
+        border-top: 1px solid var(--kn-border);
+        margin-top: var(--kn-space-1);
+      }
+      .kn-tracker-nav__menu.open {
+        display: flex;
+      }
+      .kn-tracker-nav__link {
+        padding: var(--kn-space-2);
+        border-bottom: none;
+        border-left: 3px solid transparent;
+      }
+      .kn-tracker-nav__link.active {
+        border-left-color: var(--kn-accent);
+        border-bottom-color: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root" class="kn-app">
+    <header class="kn-tracker-nav">
+      <a href="#/" class="kn-tracker-nav__brand">Job Notification Tracker</a>
+      <button type="button" class="kn-tracker-nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+        <span class="kn-tracker-nav__toggle-icon" aria-hidden></span>
+      </button>
+      <nav id="nav-menu" class="kn-tracker-nav__menu">
+        <a href="#/dashboard" class="kn-tracker-nav__link" data-route="/dashboard">Dashboard</a>
+        <a href="#/saved" class="kn-tracker-nav__link" data-route="/saved">Saved</a>
+        <a href="#/digest" class="kn-tracker-nav__link" data-route="/digest">Digest</a>
+        <a href="#/settings" class="kn-tracker-nav__link" data-route="/settings">Settings</a>
+        <a href="#/jt/proof" class="kn-tracker-nav__link" data-route="/jt/proof">Proof</a>
+        <a href="#/jt/07-test" class="kn-tracker-nav__link" data-route="/jt/07-test">Test</a>
+        <a href="#/jt/08-ship" class="kn-tracker-nav__link" data-route="/jt/08-ship">Ship</a>
+      </nav>
+    </header>
+    <main class="kn-tracker-main">
+      <div id="page" class="kn-tracker-placeholder"></div>
+    </main>
+  </div>
+  <script>
+    // ---------- Storage keys ----------
+    const STORAGE_KEY = 'jnt_saved_jobs'; // saved jobs
+    const PREF_KEY = 'jobTrackerPreferences';
+    const STATUS_KEY = 'jobTrackerStatus';
+    const TEST_CHECKLIST_KEY = 'jobTrackerTestChecklist';
+    const PROOF_ARTIFACTS_KEY = 'jobTrackerProofArtifacts';
+
+    // ---------- Dataset ----------
+    const BASE_JOBS = [
+      {
+        idPrefix: 'SDE-INT-AMZ',
+        title: 'SDE Intern',
+        company: 'Amazon India',
+        locations: ['Bangalore', 'Hyderabad'],
+        mode: 'Hybrid',
+        experience: 'Fresher',
+        skills: ['Java', 'Data Structures', 'Algorithms', 'AWS'],
+        source: 'LinkedIn',
+        basePostedDaysAgo: 0,
+        salaryOptions: ['₹15k–₹40k/month Internship'],
+        applyUrlBase: 'https://www.amazon.jobs/en/jobs/',
+        description: [
+          'Work with experienced SDEs to build and maintain internal tools and customer-facing services.',
+          'Participate in design discussions, code reviews, and daily stand-ups in a fast-paced environment.',
+          'Gain exposure to large-scale distributed systems and cloud-native architecture.',
+          'This internship is designed to convert strong performers into full-time SDE roles.'
+        ]
+      },
+      {
+        idPrefix: 'GET-TCS',
+        title: 'Graduate Engineer Trainee',
+        company: 'TCS',
+        locations: ['Pune', 'Chennai', 'Kolkata'],
+        mode: 'Onsite',
+        experience: '0-1',
+        skills: ['Java', 'SQL', 'Spring Boot', 'REST APIs'],
+        source: 'Naukri',
+        basePostedDaysAgo: 2,
+        salaryOptions: ['3–5 LPA', '6–10 LPA'],
+        applyUrlBase: 'https://careers.tcs.com/jobs/',
+        description: [
+          'Join TCS as a Graduate Engineer Trainee and work on enterprise applications across BFSI, retail, and healthcare domains.',
+          'Collaborate with senior engineers to implement features, fix defects, and improve system reliability.',
+          'Structured training will cover SDLC best practices, version control, and code quality standards.',
+          'Candidates should have strong fundamentals in OOPs and database concepts.'
+        ]
+      },
+      {
+        idPrefix: 'JR-BE-WIP',
+        title: 'Junior Backend Developer',
+        company: 'Wipro',
+        locations: ['Bangalore', 'Hyderabad'],
+        mode: 'Hybrid',
+        experience: '1-3',
+        skills: ['Node.js', 'Express', 'MongoDB', 'REST APIs'],
+        source: 'LinkedIn',
+        basePostedDaysAgo: 3,
+        salaryOptions: ['6–10 LPA'],
+        applyUrlBase: 'https://careers.wipro.com/jobs/',
+        description: [
+          'Work on backend services that power large scale web and mobile applications.',
+          'Develop RESTful APIs, integrate with third-party services, and ensure high performance and responsiveness.',
+          'Follow secure coding guidelines and participate in peer reviews and design sessions.',
+          'Exposure to microservices and containerized deployments will be an advantage.'
+        ]
+      },
+      {
+        idPrefix: 'FE-INT-SWIG',
+        title: 'Frontend Intern',
+        company: 'Swiggy',
+        locations: ['Bangalore'],
+        mode: 'Hybrid',
+        experience: 'Fresher',
+        skills: ['React', 'JavaScript', 'HTML', 'CSS'],
+        source: 'LinkedIn',
+        basePostedDaysAgo: 1,
+        salaryOptions: ['₹15k–₹40k/month Internship'],
+        applyUrlBase: 'https://careers.swiggy.com/jobs/',
+        description: [
+          'Assist in building user interfaces for consumer-facing web applications used by millions of customers.',
+          'Work closely with designers to translate Figma mocks into responsive, accessible React components.',
+          'Learn frontend performance optimization, state management, and design system usage.',
+          'Ideal for candidates who are comfortable with modern JavaScript and component-driven development.'
+        ]
+      },
+      {
+        idPrefix: 'QA-INT-INFY',
+        title: 'QA Intern',
+        company: 'Infosys',
+        locations: ['Mysore', 'Pune'],
+        mode: 'Onsite',
+        experience: 'Fresher',
+        skills: ['Manual Testing', 'Test Cases', 'SQL', 'API Testing'],
+        source: 'Naukri',
+        basePostedDaysAgo: 4,
+        salaryOptions: ['₹15k–₹40k/month Internship'],
+        applyUrlBase: 'https://careers.infosys.com/jobs/',
+        description: [
+          'Support QA teams in preparing test scenarios, executing test cases, and documenting results.',
+          'Work on both web and API testing using standard tools and checklists.',
+          'Gain experience in defect lifecycle management and collaboration with development teams.',
+          'Ideal for candidates with strong attention to detail and good analytical skills.'
+        ]
+      },
+      {
+        idPrefix: 'DA-INT-FW',
+        title: 'Data Analyst Intern',
+        company: 'Freshworks',
+        locations: ['Chennai', 'Bangalore'],
+        mode: 'Hybrid',
+        experience: '0-1',
+        skills: ['Excel', 'SQL', 'Python', 'Power BI'],
+        source: 'LinkedIn',
+        basePostedDaysAgo: 5,
+        salaryOptions: ['₹15k–₹40k/month Internship'],
+        applyUrlBase: 'https://careers.freshworks.com/jobs/',
+        description: [
+          'Work with the analytics team to clean, transform, and analyze product and business data.',
+          'Prepare dashboards and reports that help stakeholders make data-driven decisions.',
+          'Learn how to structure hypotheses, validate them with data, and communicate insights clearly.',
+          'Strong fundamentals in statistics and comfort with SQL queries are important for this role.'
+        ]
+      },
+      {
+        idPrefix: 'JAVA-DEV-CAP',
+        title: 'Java Developer',
+        company: 'Capgemini',
+        locations: ['Pune', 'Mumbai'],
+        mode: 'Hybrid',
+        experience: '1-3',
+        skills: ['Java', 'Spring Boot', 'REST APIs', 'Git'],
+        source: 'Naukri',
+        basePostedDaysAgo: 6,
+        salaryOptions: ['6–10 LPA', '10–18 LPA'],
+        applyUrlBase: 'https://careers.capgemini.com/jobs/',
+        description: [
+          'Implement and maintain backend modules for enterprise customers in Europe and APAC.',
+          'Work in an agile team with clear sprint goals, code reviews, and CI/CD pipelines.',
+          'You will be expected to own features end-to-end from design to deployment with mentorship.',
+          'Good understanding of relational databases and basic cloud concepts is expected.'
+        ]
+      },
+      {
+        idPrefix: 'PY-DEV-START',
+        title: 'Python Developer',
+        company: 'NovaStack Labs',
+        locations: ['Remote'],
+        mode: 'Remote',
+        experience: '0-1',
+        skills: ['Python', 'Django', 'REST APIs', 'PostgreSQL'],
+        source: 'Indeed',
+        basePostedDaysAgo: 2,
+        salaryOptions: ['3–5 LPA', '6–10 LPA'],
+        applyUrlBase: 'https://careers.novastack.in/jobs/',
+        description: [
+          'Join a seed-stage startup building SaaS tools for Indian SMEs.',
+          'Work closely with the founding team to ship features quickly while maintaining code quality.',
+          'You will work across APIs, background jobs, and basic DevOps workflows.',
+          'Ideal for candidates who are comfortable learning independently and taking ownership.'
+        ]
+      },
+      {
+        idPrefix: 'REACT-DEV-RZP',
+        title: 'React Developer',
+        company: 'Razorpay',
+        locations: ['Bangalore'],
+        mode: 'Hybrid',
+        experience: '1-3',
+        skills: ['React', 'TypeScript', 'Design Systems', 'REST APIs'],
+        source: 'LinkedIn',
+        basePostedDaysAgo: 1,
+        salaryOptions: ['10–18 LPA'],
+        applyUrlBase: 'https://razorpay.com/jobs/',
+        description: [
+          'Work on merchant dashboards and internal tooling built using modern React and TypeScript.',
+          'Collaborate with design, product, and backend teams to ship clear, accessible interfaces.',
+          'You will own parts of the UI stack and help improve the shared component library.',
+          'Experience with performance profiling and accessibility is a strong plus.'
+        ]
+      },
+      {
+        idPrefix: 'SDE-INT-ZOHO',
+        title: 'SDE Intern',
+        company: 'Zoho',
+        locations: ['Chennai', 'Tenkasi'],
+        mode: 'Onsite',
+        experience: 'Fresher',
+        skills: ['C++', 'Java', 'Data Structures', 'Problem Solving'],
+        source: 'LinkedIn',
+        basePostedDaysAgo: 0,
+        salaryOptions: ['₹15k–₹40k/month Internship'],
+        applyUrlBase: 'https://careers.zohocorp.com/jobs/',
+        description: [
+          'Solve real product engineering problems across CRM, finance, and collaboration suites.',
+          'You will work with senior engineers who care deeply about correctness and performance.',
+          'Expect to spend significant time reading and understanding existing production code.',
+          'Strong problem-solving skills and comfort with low-level debugging are expected.'
+        ]
+      },
+      {
+        idPrefix: 'GET-JUSPAY',
+        title: 'Graduate Engineer Trainee',
+        company: 'Juspay',
+        locations: ['Bangalore'],
+        mode: 'Hybrid',
+        experience: '0-1',
+        skills: ['Functional Programming', 'Java', 'Kotlin', 'Systems Design'],
+        source: 'LinkedIn',
+        basePostedDaysAgo: 3,
+        salaryOptions: ['6–10 LPA', '10–18 LPA'],
+        applyUrlBase: 'https://careers.juspay.in/jobs/',
+        description: [
+          'Work on high-reliability payments infrastructure used by leading Indian apps.',
+          'You will learn about low-latency systems, observability, and incident response.',
+          'The team values clear thinking, strong fundamentals, and willingness to dive deep.',
+          'Prior experience with functional programming is nice to have but not mandatory.'
+        ]
+      },
+      {
+        idPrefix: 'JR-BE-START',
+        title: 'Junior Backend Developer',
+        company: 'ByteNest Technologies',
+        locations: ['Remote', 'Bangalore'],
+        mode: 'Remote',
+        experience: '1-3',
+        skills: ['Node.js', 'NestJS', 'PostgreSQL', 'Docker'],
+        source: 'Indeed',
+        basePostedDaysAgo: 4,
+        salaryOptions: ['6–10 LPA'],
+        applyUrlBase: 'https://jobs.bytenest.in/roles/',
+        description: [
+          'Help design and implement APIs for a B2B SaaS platform targeting mid-market clients.',
+          'Collaborate with frontend engineers to define API contracts and error handling.',
+          'You will touch data modeling, query optimization, and background processing.',
+          'The team follows code review discipline and maintains detailed technical docs.'
+        ]
+      }
+    ];
+
+    function generateJobs() {
+      const jobs = [];
+      BASE_JOBS.forEach(base => {
+        for (let i = 0; i < 6; i++) {
+          const id = base.idPrefix + '-' + (i + 1);
+          const location = base.locations[i % base.locations.length];
+          const salaryRange = base.salaryOptions[i % base.salaryOptions.length];
+          const postedDaysAgo = (base.basePostedDaysAgo + i) % 11;
+
+          jobs.push({
+            id,
+            title: base.title,
+            company: base.company,
+            location,
+            mode: base.mode,
+            experience: base.experience,
+            skills: base.skills.slice(),
+            source: base.source,
+            postedDaysAgo,
+            salaryRange,
+            applyUrl: base.applyUrlBase + encodeURIComponent(id),
+            description: base.description.join(' ')
+          });
+        }
+      });
+      return jobs;
+    }
+
+    const JOBS = generateJobs();
+
+    // ---------- Preferences ----------
+
+    function defaultPreferences() {
+      return {
+        roleKeywords: '',
+        preferredLocations: [],
+        preferredModes: [],
+        experienceLevel: '',
+        skills: '',
+        minMatchScore: 40
+      };
+    }
+
+    function loadPreferences() {
+      try {
+        const raw = localStorage.getItem(PREF_KEY);
+        if (!raw) return defaultPreferences();
+        const parsed = JSON.parse(raw);
+        const base = defaultPreferences();
+        return Object.assign(base, parsed || {});
+      } catch {
+        return defaultPreferences();
+      }
+    }
+
+    function hasStoredPreferences() {
+      return !!localStorage.getItem(PREF_KEY);
+    }
+
+    function savePreferences(prefs) {
+      const merged = Object.assign(defaultPreferences(), prefs || {});
+      try {
+        localStorage.setItem(PREF_KEY, JSON.stringify(merged));
+      } catch {
+        // ignore
+      }
+      preferences = merged;
+    }
+
+    let preferences = loadPreferences();
+
+    // ---------- Saved jobs ----------
+
+    function loadSavedIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveSavedIds(ids) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+      } catch {
+        // ignore
+      }
+    }
+
+    // ---------- Job status map ----------
+
+    function loadStatusMap() {
+      try {
+        const raw = localStorage.getItem(STATUS_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveStatusMap(map) {
+      try {
+        localStorage.setItem(STATUS_KEY, JSON.stringify(map || {}));
+      } catch {
+        // ignore
+      }
+    }
+
+    function getJobStatusEntry(map, jobId) {
+      const entry = map && map[jobId];
+      if (entry && typeof entry.status === 'string') {
+        return entry;
+      }
+      return { status: 'Not Applied', changedAt: null };
+    }
+
+    // ---------- Test checklist ----------
+
+    const TEST_ITEMS = [
+      { id: 0, label: 'Preferences persist after refresh', tooltip: 'Set preferences in Settings, refresh the page, then open Settings again and confirm values are still there.' },
+      { id: 1, label: 'Match score calculates correctly', tooltip: 'Set role keywords and skills in Settings. On Dashboard, confirm job cards show Match % and high-match jobs rank higher when sorted by Match score.' },
+      { id: 2, label: '"Show only matches" toggle works', tooltip: 'On Dashboard, enable "Show only jobs above my threshold". Only jobs with match score >= your min threshold should appear.' },
+      { id: 3, label: 'Save job persists after refresh', tooltip: 'Click Save on a job card, refresh the page, then open Saved. The job should still be listed.' },
+      { id: 4, label: 'Apply opens in new tab', tooltip: 'Click Apply on any job card. The apply URL should open in a new browser tab.' },
+      { id: 5, label: 'Status update persists after refresh', tooltip: 'Change a job status to Applied/Rejected/Selected. Refresh the page. The same job should still show that status.' },
+      { id: 6, label: 'Status filter works correctly', tooltip: 'On Dashboard, set Status filter to e.g. Applied. Only jobs with that status should appear.' },
+      { id: 7, label: 'Digest generates top 10 by score', tooltip: 'Go to Digest, click "Generate Today\'s 9AM Digest". You should see up to 10 jobs, ordered by match score then recency.' },
+      { id: 8, label: 'Digest persists for the day', tooltip: 'Generate a digest, then refresh the page or leave and return to Digest. The same digest should still be shown for today.' },
+      { id: 9, label: 'No console errors on main pages', tooltip: 'Open Dashboard, Saved, Digest, Settings, and Proof. Keep DevTools Console open and confirm no errors appear.' }
+    ];
+
+    function loadTestChecklist() {
+      try {
+        var raw = localStorage.getItem(TEST_CHECKLIST_KEY);
+        if (!raw) return [false, false, false, false, false, false, false, false, false, false];
+        var parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length < 10) return [false, false, false, false, false, false, false, false, false, false];
+        return parsed.slice(0, 10).map(Boolean);
+      } catch (e) {
+        return [false, false, false, false, false, false, false, false, false, false];
+      }
+    }
+
+    function saveTestChecklist(arr) {
+      try {
+        var a = arr.slice(0, 10);
+        while (a.length < 10) a.push(false);
+        localStorage.setItem(TEST_CHECKLIST_KEY, JSON.stringify(a));
+      } catch (e) {}
+    }
+
+    function allTestsPassed() {
+      var list = loadTestChecklist();
+      return list.length >= 10 && list.every(Boolean);
+    }
+
+    // ---------- Proof artifacts ----------
+
+    function isValidUrl(s) {
+      if (!s || typeof s !== 'string') return false;
+      var t = s.trim();
+      if (!t) return false;
+      return /^https?:\/\/[^\s]+$/i.test(t);
+    }
+
+    function loadProofArtifacts() {
+      try {
+        var raw = localStorage.getItem(PROOF_ARTIFACTS_KEY);
+        if (!raw) return { lovable: '', github: '', deployed: '' };
+        var parsed = JSON.parse(raw);
+        return {
+          lovable: parsed.lovable || '',
+          github: parsed.github || '',
+          deployed: parsed.deployed || ''
+        };
+      } catch (e) {
+        return { lovable: '', github: '', deployed: '' };
+      }
+    }
+
+    function saveProofArtifacts(obj) {
+      try {
+        localStorage.setItem(PROOF_ARTIFACTS_KEY, JSON.stringify({
+          lovable: (obj.lovable || '').trim(),
+          github: (obj.github || '').trim(),
+          deployed: (obj.deployed || '').trim()
+        }));
+      } catch (e) {}
+    }
+
+    function allArtifactsProvided() {
+      var a = loadProofArtifacts();
+      return isValidUrl(a.lovable) && isValidUrl(a.github) && isValidUrl(a.deployed);
+    }
+
+    function getProjectStatus() {
+      var testsOk = allTestsPassed();
+      var artifactsOk = allArtifactsProvided();
+      if (testsOk && artifactsOk) return 'Shipped';
+      if (artifactsOk || testsOk) return 'In Progress';
+      var a = loadProofArtifacts();
+      if (a.lovable || a.github || a.deployed) return 'In Progress';
+      var list = loadTestChecklist();
+      if (list.some(Boolean)) return 'In Progress';
+      return 'Not Started';
+    }
+
+    // ---------- Filters & sorting ----------
+
+    let filterState = {
+      keyword: '',
+      location: 'All',
+      mode: 'All',
+      experience: 'All',
+      source: 'All',
+      status: 'All',
+      sort: 'Latest',
+      showOnlyMatches: false
+    };
+
+    function getFilterOptions() {
+      const locations = new Set();
+      const modes = new Set();
+      const experiences = new Set();
+      const sources = new Set();
+
+      JOBS.forEach(job => {
+        locations.add(job.location);
+        modes.add(job.mode);
+        experiences.add(job.experience);
+        sources.add(job.source);
+      });
+
+      const toSortedArray = set => Array.from(set).sort();
+
+      return {
+        locations: toSortedArray(locations),
+        modes: toSortedArray(modes),
+        experiences: toSortedArray(experiences),
+        sources: toSortedArray(sources)
+      };
+    }
+
+    function parseSalaryValue(range) {
+      if (!range) return 0;
+      const match = range.match(/([0-9]+)\s*([kK]?)/);
+      if (!match) return 0;
+      let base = parseInt(match[1], 10);
+      if (!isFinite(base)) return 0;
+      if (match[2] && match[2].toLowerCase() === 'k') {
+        base = base * 1000;
+      }
+      return base;
+    }
+
+    // ---------- Match scoring ----------
+
+    function splitCommaList(value) {
+      if (!value) return [];
+      return value
+        .split(',')
+        .map(v => v.trim().toLowerCase())
+        .filter(Boolean);
+    }
+
+    function computeMatchScore(job, prefs) {
+      let score = 0;
+      const roleKeywords = splitCommaList(prefs.roleKeywords);
+      const prefSkills = splitCommaList(prefs.skills);
+      const prefLocations = Array.isArray(prefs.preferredLocations)
+        ? prefs.preferredLocations
+        : [];
+      const prefModes = Array.isArray(prefs.preferredModes)
+        ? prefs.preferredModes
+        : [];
+      const expPref = (prefs.experienceLevel || '').trim();
+
+      const titleLower = job.title.toLowerCase();
+      const descLower = job.description.toLowerCase();
+
+      if (roleKeywords.length) {
+        if (roleKeywords.some(kw => titleLower.includes(kw))) {
+          score += 25;
+        }
+        if (roleKeywords.some(kw => descLower.includes(kw))) {
+          score += 15;
+        }
+      }
+
+      if (prefLocations.length && prefLocations.indexOf(job.location) !== -1) {
+        score += 15;
+      }
+
+      if (prefModes.length && prefModes.indexOf(job.mode) !== -1) {
+        score += 10;
+      }
+
+      if (expPref && job.experience === expPref) {
+        score += 10;
+      }
+
+      if (prefSkills.length) {
+        const jobSkillsLower = job.skills.map(s => s.toLowerCase());
+        const hasOverlap = prefSkills.some(kw =>
+          jobSkillsLower.some(js => js.indexOf(kw) !== -1)
+        );
+        if (hasOverlap) {
+          score += 15;
+        }
+      }
+
+      if (job.postedDaysAgo <= 2) {
+        score += 5;
+      }
+
+      if (job.source === 'LinkedIn') {
+        score += 5;
+      }
+
+      if (score > 100) score = 100;
+      return score;
+    }
+
+    function formatPostedDaysAgo(n) {
+      if (n === 0) return 'Today';
+      if (n === 1) return '1 day ago';
+      return n + ' days ago';
+    }
+
+    // ---------- Routing helpers ----------
+
+    function getRoute() {
+      var hash = window.location.hash.slice(1) || '/';
+      return hash.split('?')[0];
+    }
+
+    // ---------- Page renderers ----------
+
+    function renderLanding(page) {
+      page.innerHTML =
+        '<h1 class="kn-heading">Stop Missing The Right Jobs.</h1>' +
+        '<p class="kn-subtext kn-tracker-placeholder__subtext">' +
+        'Precision-matched job discovery delivered daily at 9AM.' +
+        '</p>' +
+        '<div class="kn-landing-actions">' +
+        '  <a href="#/settings" class="kn-btn kn-btn--primary">Start Tracking</a>' +
+        '</div>';
+    }
+
+    function renderSettings(page) {
+      const options = getFilterOptions();
+      const prefs = preferences;
+
+      page.innerHTML =
+        '<h1 class="kn-heading">Settings</h1>' +
+        '<p class="kn-subtext kn-tracker-placeholder__subtext">Configure your preferences. Matching logic is now active but can be tuned later.</p>' +
+        '<form class="kn-settings-form" aria-label="Job tracking preferences">' +
+        '  <div class="kn-settings-field">' +
+        '    <label class="kn-subtext" for="pref-role-keywords">Role keywords (comma separated)</label>' +
+        '    <input id="pref-role-keywords" class="kn-input" type="text" placeholder="e.g. SDE, Frontend Engineer, Data Analyst" />' +
+        '  </div>' +
+        '  <div class="kn-settings-field">' +
+        '    <label class="kn-subtext" for="pref-locations">Preferred locations</label>' +
+        '    <select id="pref-locations" class="kn-input" multiple size="4">' +
+        options.locations
+          .map(function (loc) {
+            return '<option value="' + loc + '">' + loc + '</option>';
+          })
+          .join('') +
+        '    </select>' +
+        '  </div>' +
+        '  <div class="kn-settings-field">' +
+        '    <label class="kn-subtext">Preferred mode</label>' +
+        '    <div class="kn-settings-inline-options">' +
+        '      <label><input type="checkbox" value="Remote" id="pref-mode-remote" /> Remote</label>' +
+        '      <label><input type="checkbox" value="Hybrid" id="pref-mode-hybrid" /> Hybrid</label>' +
+        '      <label><input type="checkbox" value="Onsite" id="pref-mode-onsite" /> Onsite</label>' +
+        '    </div>' +
+        '  </div>' +
+        '  <div class="kn-settings-field">' +
+        '    <label class="kn-subtext" for="pref-experience">Experience level</label>' +
+        '    <select id="pref-experience" class="kn-input">' +
+        '      <option value="">Any</option>' +
+        ['Fresher', '0-1', '1-3', '3-5']
+          .map(function (exp) {
+            return '<option value="' + exp + '">' + exp + ' years</option>';
+          })
+          .join('') +
+        '    </select>' +
+        '  </div>' +
+        '  <div class="kn-settings-field">' +
+        '    <label class="kn-subtext" for="pref-skills">Skills (comma separated)</label>' +
+        '    <textarea id="pref-skills" class="kn-input kn-input--multiline" placeholder="e.g. React, Java, SQL, Data Structures"></textarea>' +
+        '  </div>' +
+        '  <div class="kn-settings-field">' +
+        '    <label class="kn-subtext" for="pref-min-score">Minimum match score</label>' +
+        '    <div class="kn-slider-row">' +
+        '      <input id="pref-min-score" type="range" min="0" max="100" step="5" />' +
+        '      <span id="pref-min-score-value"></span>' +
+        '    </div>' +
+        '  </div>' +
+        '  <div class="kn-settings-field" style="flex-basis:100%; margin-top:' +
+        'var(--kn-space-2);">' +
+        '    <button type="button" class="kn-btn kn-btn--primary" id="pref-save">Save preferences</button>' +
+        '  </div>' +
+        '</form>';
+
+      // Prefill
+      document.getElementById('pref-role-keywords').value =
+        prefs.roleKeywords || '';
+      document.getElementById('pref-skills').value = prefs.skills || '';
+
+      const locSelect = document.getElementById('pref-locations');
+      const storedLocs = Array.isArray(prefs.preferredLocations)
+        ? prefs.preferredLocations
+        : [];
+      Array.prototype.forEach.call(locSelect.options, function (opt) {
+        opt.selected = storedLocs.indexOf(opt.value) !== -1;
+      });
+
+      const modes = Array.isArray(prefs.preferredModes)
+        ? prefs.preferredModes
+        : [];
+      document.getElementById('pref-mode-remote').checked =
+        modes.indexOf('Remote') !== -1;
+      document.getElementById('pref-mode-hybrid').checked =
+        modes.indexOf('Hybrid') !== -1;
+      document.getElementById('pref-mode-onsite').checked =
+        modes.indexOf('Onsite') !== -1;
+
+      document.getElementById('pref-experience').value =
+        prefs.experienceLevel || '';
+
+      const minScoreInput = document.getElementById('pref-min-score');
+      const minScoreValue = document.getElementById('pref-min-score-value');
+      minScoreInput.value = String(prefs.minMatchScore || 40);
+      minScoreValue.textContent = (prefs.minMatchScore || 40) + '%';
+      minScoreInput.addEventListener('input', function () {
+        minScoreValue.textContent = this.value + '%';
+      });
+
+      document
+        .getElementById('pref-save')
+        .addEventListener('click', function () {
+          const newPrefs = {};
+          newPrefs.roleKeywords =
+            document.getElementById('pref-role-keywords').value || '';
+          newPrefs.skills =
+            document.getElementById('pref-skills').value || '';
+
+          const selectedLocations = [];
+          Array.prototype.forEach.call(locSelect.options, function (opt) {
+            if (opt.selected) selectedLocations.push(opt.value);
+          });
+          newPrefs.preferredLocations = selectedLocations;
+
+          const modesSelected = [];
+          if (document.getElementById('pref-mode-remote').checked)
+            modesSelected.push('Remote');
+          if (document.getElementById('pref-mode-hybrid').checked)
+            modesSelected.push('Hybrid');
+          if (document.getElementById('pref-mode-onsite').checked)
+            modesSelected.push('Onsite');
+          newPrefs.preferredModes = modesSelected;
+
+          newPrefs.experienceLevel =
+            document.getElementById('pref-experience').value || '';
+          newPrefs.minMatchScore = parseInt(
+            document.getElementById('pref-min-score').value,
+            10
+          );
+
+          savePreferences(newPrefs);
+          alert('Preferences saved.');
+        });
+    }
+
+    function buildFilterBarHtml(options) {
+      return (
+        '<div class="kn-settings-form" id="filters">' +
+        '  <div class="kn-settings-field">' +
+        '    <label class="kn-subtext" for="filter-keyword">Keyword</label>' +
+        '    <input id="filter-keyword" class="kn-input" type="text" placeholder="Search title or company" />' +
+        '  </div>' +
+        '  <div class="kn-settings-field">' +
+        '    <label class="kn-subtext" for="filter-location">Location</label>' +
+        '    <select id="filter-location" class="kn-input">' +
+        '      <option value="All">All</option>' +
+        options.locations
+          .map(function (loc) {
+            return '<option value="' + loc + '">' + loc + '</option>';
+          })
+          .join('') +
+        '    </select>' +
+        '  </div>' +
+        '  <div class="kn-settings-field">' +
+        '    <label class="kn-subtext" for="filter-mode">Mode</label>' +
+        '    <select id="filter-mode" class="kn-input">' +
+        '      <option value="All">All</option>' +
+        options.modes
+          .map(function (mode) {
+            return '<option value="' + mode + '">' + mode + '</option>';
+          })
+          .join('') +
+        '    </select>' +
+        '  </div>' +
+        '  <div class="kn-settings-field">' +
+        '    <label class="kn-subtext" for="filter-experience">Experience</label>' +
+        '    <select id="filter-experience" class="kn-input">' +
+        '      <option value="All">All</option>' +
+        options.experiences
+          .map(function (exp) {
+            return '<option value="' + exp + '">' + exp + '</option>';
+          })
+          .join('') +
+        '    </select>' +
+        '  </div>' +
+        '  <div class="kn-settings-field">' +
+        '    <label class="kn-subtext" for="filter-source">Source</label>' +
+        '    <select id="filter-source" class="kn-input">' +
+        '      <option value="All">All</option>' +
+        options.sources
+          .map(function (src) {
+            return '<option value="' + src + '">' + src + '</option>';
+          })
+          .join('') +
+        '    </select>' +
+        '  </div>' +
+        '  <div class="kn-settings-field">' +
+        '    <label class="kn-subtext" for="filter-status">Status</label>' +
+        '    <select id="filter-status" class="kn-input">' +
+        '      <option value="All">All</option>' +
+        '      <option value="Not Applied">Not Applied</option>' +
+        '      <option value="Applied">Applied</option>' +
+        '      <option value="Rejected">Rejected</option>' +
+        '      <option value="Selected">Selected</option>' +
+        '    </select>' +
+        '  </div>' +
+        '  <div class="kn-settings-field">' +
+        '    <label class="kn-subtext" for="filter-sort">Sort</label>' +
+        '    <select id="filter-sort" class="kn-input">' +
+        '      <option value="Latest">Latest</option>' +
+        '      <option value="MatchScore">Match score</option>' +
+        '      <option value="Salary">Salary</option>' +
+        '      <option value="Oldest">Oldest</option>' +
+        '    </select>' +
+        '  </div>' +
+        '</div>'
+      );
+    }
+
+    function applyFilters(jobs, scores, statusMap) {
+      let result = jobs.slice();
+      const prefs = preferences;
+
+      result = result.filter(function (job) {
+        const s = filterState;
+
+        if (s.keyword) {
+          const kw = s.keyword.toLowerCase();
+          if (
+            job.title.toLowerCase().indexOf(kw) === -1 &&
+            job.company.toLowerCase().indexOf(kw) === -1
+          ) {
+            return false;
+          }
+        }
+
+        if (s.location !== 'All' && job.location !== s.location) return false;
+        if (s.mode !== 'All' && job.mode !== s.mode) return false;
+        if (s.experience !== 'All' && job.experience !== s.experience)
+          return false;
+        if (s.source !== 'All' && job.source !== s.source) return false;
+
+        if (s.status !== 'All') {
+          const entry = getJobStatusEntry(statusMap, job.id);
+          if (entry.status !== s.status) return false;
+        }
+
+        if (s.showOnlyMatches) {
+          const score = scores.get(job.id) || 0;
+          if (score < (prefs.minMatchScore || 40)) return false;
+        }
+
+        return true;
+      });
+
+      result.sort(function (a, b) {
+        if (filterState.sort === 'Oldest') {
+          return b.postedDaysAgo - a.postedDaysAgo;
+        }
+        if (filterState.sort === 'MatchScore') {
+          const sa = scores.get(a.id) || 0;
+          const sb = scores.get(b.id) || 0;
+          return sb - sa;
+        }
+        if (filterState.sort === 'Salary') {
+          const sa = parseSalaryValue(a.salaryRange);
+          const sb = parseSalaryValue(b.salaryRange);
+          return sb - sa;
+        }
+        // Latest
+        return a.postedDaysAgo - b.postedDaysAgo;
+      });
+
+      return result;
+    }
+
+    function buildJobCardsHtml(jobs, savedIds, scores, options) {
+      const opts = options || {};
+      const statusMap = opts.statusMap || {};
+      if (!jobs.length) {
+        if (opts.showOnlyMatches) {
+          return (
+            '<div class="kn-empty-state">' +
+            '  <p class="kn-empty-state__title">No roles match your criteria.</p>' +
+            '  <p class="kn-subtext kn-empty-state__body">Adjust filters or lower your threshold to see more roles.</p>' +
+            '</div>'
+          );
+        }
+        return (
+          '<div class="kn-empty-state">' +
+          '  <p class="kn-empty-state__title">No jobs match the current filters.</p>' +
+          '  <p class="kn-subtext kn-empty-state__body">Try clearing some filters to see more roles.</p>' +
+          '</div>'
+        );
+      }
+
+      return (
+        '<div class="kn-job-list">' +
+        jobs
+          .map(function (job) {
+            const saved = savedIds.has(job.id);
+            const score = scores ? scores.get(job.id) || 0 : 0;
+            let badgeClass = 'kn-match-badge--low';
+            if (score >= 80) badgeClass = 'kn-match-badge--high';
+            else if (score >= 60) badgeClass = 'kn-match-badge--medium';
+            else if (score >= 40) badgeClass = 'kn-match-badge--neutral';
+
+            const matchBadgeHtml =
+              '<span class="kn-match-badge ' +
+              badgeClass +
+              '">Match ' +
+              score +
+              '%</span>';
+
+            const statusEntry = getJobStatusEntry(statusMap, job.id);
+            const status = statusEntry.status;
+            let statusClass = 'kn-status-badge--not-applied';
+            if (status === 'Applied') statusClass = 'kn-status-badge--applied';
+            else if (status === 'Rejected')
+              statusClass = 'kn-status-badge--rejected';
+            else if (status === 'Selected')
+              statusClass = 'kn-status-badge--selected';
+
+            const statusBadgeHtml =
+              '<span class="kn-status-badge ' +
+              statusClass +
+              '">' +
+              status +
+              '</span>';
+
+            return (
+              '<article class="kn-job-card" data-job-id="' +
+              job.id +
+              '">' +
+              '  <header class="kn-job-card__header">' +
+              '    <h2 class="kn-heading kn-job-card__title">' +
+              job.title +
+              '</h2>' +
+              '    <p class="kn-subtext kn-job-card__company">' +
+              job.company +
+              '</p>' +
+              '  </header>' +
+              '  <div class="kn-job-card__meta-row">' +
+              '    <p class="kn-subtext kn-job-card__meta">' +
+              job.location +
+              ' · ' +
+              job.mode +
+              ' · ' +
+              job.experience +
+              '</p>' +
+              matchBadgeHtml +
+              '  </div>' +
+              '  <p class="kn-subtext kn-job-card__salary">' +
+              job.salaryRange +
+              '</p>' +
+              '  <div class="kn-job-card__footer">' +
+              '    <span class="kn-badge">' +
+              job.source +
+              '</span>' +
+              '    <span class="kn-subtext kn-job-card__posted">' +
+              formatPostedDaysAgo(job.postedDaysAgo) +
+              '</span>' +
+              '  </div>' +
+              '  <div class="kn-job-card__status-row">' +
+              '    <div>' +
+              statusBadgeHtml +
+              '</div>' +
+              '    <div class="kn-status-buttons">' +
+              '      <button type="button" class="kn-status-button" data-action="status" data-status="Not Applied" data-job-id="' +
+              job.id +
+              '">Not Applied</button>' +
+              '      <button type="button" class="kn-status-button" data-action="status" data-status="Applied" data-job-id="' +
+              job.id +
+              '">Applied</button>' +
+              '      <button type="button" class="kn-status-button" data-action="status" data-status="Rejected" data-job-id="' +
+              job.id +
+              '">Rejected</button>' +
+              '      <button type="button" class="kn-status-button" data-action="status" data-status="Selected" data-job-id="' +
+              job.id +
+              '">Selected</button>' +
+              '    </div>' +
+              '  </div>' +
+              '  <div class="kn-job-card__actions">' +
+              '    <button type="button" class="kn-btn kn-btn--secondary" data-action="view" data-job-id="' +
+              job.id +
+              '">View</button>' +
+              '    <button type="button" class="kn-btn kn-btn--secondary" data-action="save" data-job-id="' +
+              job.id +
+              '"' +
+              (saved ? ' disabled' : '') +
+              '>' +
+              (saved ? 'Saved' : 'Save') +
+              '</button>' +
+              '    <button type="button" class="kn-btn kn-btn--primary" data-action="apply" data-job-id="' +
+              job.id +
+              '">Apply</button>' +
+              '  </div>' +
+              '</article>'
+            );
+          })
+          .join('') +
+        '</div>'
+      );
+    }
+
+    function renderDashboard(page) {
+      const options = getFilterOptions();
+      const savedIds = new Set(loadSavedIds());
+      const scores = new Map();
+      preferences = loadPreferences();
+      JOBS.forEach(function (job) {
+        scores.set(job.id, computeMatchScore(job, preferences));
+      });
+
+      let html = '';
+      html += '<h1 class="kn-heading">Dashboard</h1>';
+
+      if (!hasStoredPreferences()) {
+        html +=
+          '<div class="kn-empty-state kn-empty-state--banner">' +
+          '  <p class="kn-empty-state__title">Set your preferences to activate intelligent matching.</p>' +
+          '  <p class="kn-subtext kn-empty-state__body">Go to Settings to define your ideal roles, locations, and skills.</p>' +
+          '</div>';
+      }
+
+      html += buildFilterBarHtml(options);
+      html +=
+        '<div class="kn-settings-field" style="margin-top:var(--kn-space-2);">' +
+        '  <label class="kn-subtext">' +
+        '    <input type="checkbox" id="filter-only-matches" /> Show only jobs above my threshold' +
+        '  </label>' +
+        '</div>';
+
+      const statusMap = loadStatusMap();
+      const filteredJobs = applyFilters(JOBS, scores, statusMap);
+      html += buildJobCardsHtml(filteredJobs, savedIds, scores, {
+        showOnlyMatches: filterState.showOnlyMatches,
+        statusMap: statusMap
+      });
+
+      page.innerHTML = html;
+
+      const kwInput = document.getElementById('filter-keyword');
+      const locSelect = document.getElementById('filter-location');
+      const modeSelect = document.getElementById('filter-mode');
+      const expSelect = document.getElementById('filter-experience');
+      const srcSelect = document.getElementById('filter-source');
+      const statusSelect = document.getElementById('filter-status');
+      const sortSelect = document.getElementById('filter-sort');
+      const onlyMatches = document.getElementById('filter-only-matches');
+
+      if (kwInput) kwInput.value = filterState.keyword;
+      if (locSelect) locSelect.value = filterState.location;
+      if (modeSelect) modeSelect.value = filterState.mode;
+      if (expSelect) expSelect.value = filterState.experience;
+      if (srcSelect) srcSelect.value = filterState.source;
+      if (statusSelect) statusSelect.value = filterState.status;
+      if (sortSelect) sortSelect.value = filterState.sort;
+      if (onlyMatches) onlyMatches.checked = filterState.showOnlyMatches;
+
+      if (kwInput) {
+        kwInput.addEventListener('input', function () {
+          filterState.keyword = this.value.trim();
+          render();
+        });
+      }
+      if (locSelect) {
+        locSelect.addEventListener('change', function () {
+          filterState.location = this.value;
+          render();
+        });
+      }
+      if (modeSelect) {
+        modeSelect.addEventListener('change', function () {
+          filterState.mode = this.value;
+          render();
+        });
+      }
+      if (expSelect) {
+        expSelect.addEventListener('change', function () {
+          filterState.experience = this.value;
+          render();
+        });
+      }
+      if (srcSelect) {
+        srcSelect.addEventListener('change', function () {
+          filterState.source = this.value;
+          render();
+        });
+      }
+      if (statusSelect) {
+        statusSelect.addEventListener('change', function () {
+          filterState.status = this.value;
+          render();
+        });
+      }
+      if (sortSelect) {
+        sortSelect.addEventListener('change', function () {
+          filterState.sort = this.value;
+          render();
+        });
+      }
+      if (onlyMatches) {
+        onlyMatches.addEventListener('change', function () {
+          filterState.showOnlyMatches = this.checked;
+          render();
+        });
+      }
+
+      attachJobCardHandlers();
+    }
+
+    function renderSaved(page) {
+      const savedIds = new Set(loadSavedIds());
+      const savedJobs = JOBS.filter(function (job) {
+        return savedIds.has(job.id);
+      });
+      const scores = new Map();
+      JOBS.forEach(function (job) {
+        scores.set(job.id, computeMatchScore(job, preferences));
+      });
+      const statusMap = loadStatusMap();
+
+      let html = '<h1 class="kn-heading">Saved</h1>';
+
+      if (!savedJobs.length) {
+        html +=
+          '<div class="kn-empty-state">' +
+          '  <p class="kn-empty-state__title">No saved jobs yet.</p>' +
+          '  <p class="kn-subtext kn-empty-state__body">Use the Save button on the dashboard to pin roles you want to revisit.</p>' +
+          '</div>';
+      } else {
+        html += buildJobCardsHtml(savedJobs, savedIds, scores, {
+          showOnlyMatches: false,
+          statusMap: statusMap
+        });
+      }
+
+      page.innerHTML = html;
+      attachJobCardHandlers();
+    }
+
+    // ---------- Digest helpers ----------
+
+    function getTodayKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + d;
+    }
+
+    function getTodayDigestKey() {
+      return 'jobTrackerDigest_' + getTodayKey();
+    }
+
+    function saveTodayDigest(jobIds) {
+      const payload = {
+        date: getTodayKey(),
+        jobIds: Array.isArray(jobIds) ? jobIds : []
+      };
+      try {
+        localStorage.setItem(getTodayDigestKey(), JSON.stringify(payload));
+      } catch {
+        // ignore
+      }
+    }
+
+    function loadTodayDigest() {
+      try {
+        const raw = localStorage.getItem(getTodayDigestKey());
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.jobIds)) return null;
+        return parsed;
+      } catch {
+        return null;
+      }
+    }
+
+    function buildDigestText(jobs, scores) {
+      const lines = [];
+      const today = new Date().toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      lines.push('Top 10 Jobs For You — 9AM Digest');
+      lines.push(today);
+      lines.push('');
+
+      jobs.forEach(function (job, index) {
+        const score = scores.get(job.id) || 0;
+        lines.push(index + 1 + '. ' + job.title + ' at ' + job.company);
+        lines.push(
+          '   ' +
+            job.location +
+            ' · ' +
+            job.experience +
+            ' · Match ' +
+            score +
+            '%'
+        );
+        lines.push('   Apply: ' + job.applyUrl);
+        lines.push('');
+      });
+
+      lines.push('This digest was generated based on your preferences.');
+      lines.push('Demo Mode: Daily 9AM trigger simulated manually.');
+
+      return lines.join('\n');
+    }
+
+    function renderDigest(page) {
+      if (!hasStoredPreferences()) {
+        page.innerHTML =
+          '<h1 class="kn-heading">Digest</h1>' +
+          '<div class="kn-empty-state">' +
+          '  <p class="kn-empty-state__title">Set preferences to generate a personalized digest.</p>' +
+          '  <p class="kn-subtext kn-empty-state__body">Go to Settings and define your ideal roles, locations, and skills, then return here.</p>' +
+          '</div>' +
+          '<p class="kn-subtext kn-digest-note">Demo Mode: Daily 9AM trigger simulated manually.</p>';
+        return;
+      }
+
+      preferences = loadPreferences();
+      const scores = new Map();
+      JOBS.forEach(function (job) {
+        scores.set(job.id, computeMatchScore(job, preferences));
+      });
+      const statusMap = loadStatusMap();
+
+      const todayLabel = new Date().toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      let html = '';
+      html += '<div class="kn-digest-card">';
+      html +=
+        '<div class="kn-digest-header">' +
+        '  <h1 class="kn-heading" style="margin-bottom:8px;">Top 10 Jobs For You — 9AM Digest</h1>' +
+        '  <p class="kn-subtext kn-digest-subtext">' +
+        todayLabel +
+        '</p>' +
+        '</div>';
+      html +=
+        '<div class="kn-digest-actions">' +
+        '  <button type="button" class="kn-btn kn-btn--primary" id="digest-generate">Generate Today\'s 9AM Digest (Simulated)</button>' +
+        '  <button type="button" class="kn-btn kn-btn--secondary" id="digest-copy">Copy Digest to Clipboard</button>' +
+        '  <button type="button" class="kn-btn kn-btn--secondary" id="digest-email">Create Email Draft</button>' +
+        '</div>';
+      html += '<div id="digest-body"></div>';
+      html +=
+        '<div class="kn-digest-footer">' +
+        '  <p class="kn-subtext">This digest was generated based on your preferences.</p>' +
+        '  <p class="kn-subtext kn-digest-note">Demo Mode: Daily 9AM trigger simulated manually.</p>' +
+        '</div>';
+      html += '</div>';
+
+      // Recent status updates
+      const statusEntries = [];
+      Object.keys(statusMap).forEach(function (id) {
+        const entry = statusMap[id];
+        if (!entry || !entry.status || !entry.changedAt) return;
+        const job = findJobById(id);
+        if (!job) return;
+        statusEntries.push({
+          job: job,
+          status: entry.status,
+          changedAt: entry.changedAt
+        });
+      });
+      statusEntries.sort(function (a, b) {
+        return new Date(b.changedAt) - new Date(a.changedAt);
+      });
+      const recent = statusEntries.slice(0, 5);
+
+      html += '<div class="kn-digest-card">';
+      html +=
+        '<div class="kn-digest-header">' +
+        '  <h2 class="kn-heading" style="margin-bottom:8px;font-size:1.4rem;">Recent Status Updates</h2>' +
+        '</div>';
+
+      if (!recent.length) {
+        html +=
+          '<div class="kn-empty-state" style="margin-top:0;padding:var(--kn-space-2) 0;border:none;">' +
+          '  <p class="kn-subtext kn-empty-state__body">No recent updates yet.</p>' +
+          '</div>';
+      } else {
+        html += '<div class="kn-digest-list">';
+        recent.forEach(function (item) {
+          const when = new Date(item.changedAt).toLocaleString(undefined, {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+          html +=
+            '<div class="kn-digest-item">' +
+            '  <p class="kn-subtext kn-digest-item__title">' +
+            item.job.title +
+            ' · ' +
+            item.job.company +
+            '</p>' +
+            '  <p class="kn-subtext kn-digest-item__meta">' +
+            'Status: ' +
+            item.status +
+            ' · ' +
+            when +
+            '</p>' +
+            '</div>';
+        });
+        html += '</div>';
+      }
+
+      html += '</div>';
+
+      page.innerHTML = html;
+
+      const bodyEl = document.getElementById('digest-body');
+      const generateBtn = document.getElementById('digest-generate');
+      const copyBtn = document.getElementById('digest-copy');
+      const emailBtn = document.getElementById('digest-email');
+
+      let currentDigestJobs = null;
+
+      function renderDigestJobs(jobs, fromExisting) {
+        currentDigestJobs = jobs && jobs.length ? jobs.slice() : null;
+
+        if (!currentDigestJobs || !currentDigestJobs.length) {
+          bodyEl.innerHTML =
+            '<div class="kn-empty-state">' +
+            '  <p class="kn-empty-state__title">No digests generated.</p>' +
+            '  <p class="kn-subtext kn-empty-state__body">Generate today\'s 9AM digest to see your top roles.</p>' +
+            '</div>';
+          copyBtn.disabled = true;
+          emailBtn.disabled = true;
+          return;
+        }
+
+        copyBtn.disabled = false;
+        emailBtn.disabled = false;
+
+        let listHtml = '<div class="kn-digest-list">';
+        currentDigestJobs.forEach(function (job, index) {
+          if (!job) return;
+          const score = scores.get(job.id) || 0;
+          listHtml +=
+            '<div class="kn-digest-item">' +
+            '  <p class="kn-subtext kn-digest-item__title">' +
+            (index + 1) +
+            '. ' +
+            job.title +
+            ' · ' +
+            job.company +
+            '</p>' +
+            '  <p class="kn-subtext kn-digest-item__meta">' +
+            job.location +
+            ' · ' +
+            job.experience +
+            ' · Match ' +
+            score +
+            '%</p>' +
+            '  <button type="button" class="kn-btn kn-btn--primary" data-action="apply" data-job-id="' +
+            job.id +
+            '">Apply</button>' +
+            '</div>';
+        });
+        listHtml += '</div>';
+        bodyEl.innerHTML = listHtml;
+
+        // Reuse apply handlers for apply buttons inside digest
+        attachJobCardHandlers();
+      }
+
+      // Load existing digest if present
+      const existing = loadTodayDigest();
+      if (existing && Array.isArray(existing.jobIds) && existing.jobIds.length) {
+        const jobs = existing.jobIds
+          .map(function (id) {
+            return findJobById(id);
+          })
+          .filter(Boolean);
+        renderDigestJobs(jobs, true);
+      } else {
+        renderDigestJobs(null, false);
+      }
+
+      generateBtn.addEventListener('click', function () {
+        const prefs = loadPreferences();
+        const threshold = prefs.minMatchScore || 40;
+
+        const existingToday = loadTodayDigest();
+        if (
+          existingToday &&
+          Array.isArray(existingToday.jobIds) &&
+          existingToday.jobIds.length
+        ) {
+          const jobs = existingToday.jobIds
+            .map(function (id) {
+              return findJobById(id);
+            })
+            .filter(Boolean);
+          renderDigestJobs(jobs, true);
+          return;
+        }
+
+        const scored = JOBS.map(function (job) {
+          return {
+            job: job,
+            score: scores.get(job.id) || 0
+          };
+        }).filter(function (entry) {
+          return entry.score >= threshold;
+        });
+
+        if (!scored.length) {
+          bodyEl.innerHTML =
+            '<div class="kn-empty-state">' +
+            '  <p class="kn-empty-state__title">No matching roles today.</p>' +
+            '  <p class="kn-subtext kn-empty-state__body">Check again tomorrow or adjust your preferences.</p>' +
+            '</div>';
+          copyBtn.disabled = true;
+          emailBtn.disabled = true;
+          saveTodayDigest([]);
+          return;
+        }
+
+        scored.sort(function (a, b) {
+          if (b.score !== a.score) return b.score - a.score;
+          return a.job.postedDaysAgo - b.job.postedDaysAgo;
+        });
+
+        const topJobs = scored.slice(0, 10).map(function (e) {
+          return e.job;
+        });
+        saveTodayDigest(
+          topJobs.map(function (j) {
+            return j.id;
+          })
+        );
+        renderDigestJobs(topJobs, false);
+      });
+
+      copyBtn.addEventListener('click', function () {
+        if (!currentDigestJobs || !currentDigestJobs.length) return;
+        const text = buildDigestText(currentDigestJobs, scores);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {
+            // ignore
+          });
+        } else {
+          // Fallback
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          document.body.appendChild(textarea);
+          textarea.select();
+          try {
+            document.execCommand('copy');
+          } catch {
+            // ignore
+          }
+          document.body.removeChild(textarea);
+        }
+      });
+
+      emailBtn.addEventListener('click', function () {
+        if (!currentDigestJobs || !currentDigestJobs.length) return;
+        const text = buildDigestText(currentDigestJobs, scores);
+        const subject = encodeURIComponent('My 9AM Job Digest');
+        const body = encodeURIComponent(text);
+        window.location.href = 'mailto:?subject=' + subject + '&body=' + body;
+      });
+    }
+
+    function renderProof(page) {
+      page.innerHTML =
+        '<h1 class="kn-heading">Proof</h1>' +
+        '<p class="kn-subtext kn-tracker-placeholder__subtext">In the next step, you will collect artifacts, screenshots, and test evidence for this tracker.</p>';
+    }
+
+    function renderTestChecklist(page) {
+      var list = loadTestChecklist();
+      var passed = list.filter(Boolean).length;
+
+      var html = '<h1 class="kn-heading">Built-in Test Checklist</h1>';
+      html += '<p class="kn-test-summary">Tests Passed: ' + passed + ' / 10</p>';
+      if (passed < 10) {
+        html += '<p class="kn-test-warning">Resolve all issues before shipping.</p>';
+      }
+      html += '<div class="kn-test-list">';
+      TEST_ITEMS.forEach(function (item, index) {
+        var checked = list[index] ? ' checked' : '';
+        html += '<div class="kn-test-item">';
+        html += '<input type="checkbox" id="test-' + item.id + '" data-test-id="' + item.id + '"' + checked + ' />';
+        html += '<label for="test-' + item.id + '">';
+        html += '<span>' + item.label + '</span>';
+        if (item.tooltip) {
+          html += '<span class="kn-test-tooltip" title="' + item.tooltip.replace(/"/g, '&quot;') + '"> (How to test)</span>';
+        }
+        html += '</label>';
+        html += '</div>';
+      });
+      html += '</div>';
+      html += '<div class="kn-test-reset"><button type="button" class="kn-btn kn-btn--secondary" id="test-reset">Reset Test Status</button></div>';
+
+      page.innerHTML = html;
+
+      document.querySelectorAll('.kn-test-item input[type="checkbox"]').forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          var id = parseInt(this.getAttribute('data-test-id'), 10);
+          if (isNaN(id) || id < 0 || id > 9) return;
+          var next = loadTestChecklist();
+          next[id] = this.checked;
+          saveTestChecklist(next);
+          render();
+        });
+      });
+
+      document.getElementById('test-reset').addEventListener('click', function () {
+        saveTestChecklist([false, false, false, false, false, false, false, false, false, false]);
+        render();
+      });
+    }
+
+    function renderShip(page) {
+      var testsOk = allTestsPassed();
+      var artifactsOk = allArtifactsProvided();
+      if (!testsOk || !artifactsOk) {
+        var msg = 'Complete all 10 tests on the Test page and provide all 3 artifact links on the Proof page to unlock Ship.';
+        page.innerHTML =
+          '<h1 class="kn-heading">Ship</h1>' +
+          '<div class="kn-ship-locked">' +
+          '  <p class="kn-empty-state__title">Ship is locked</p>' +
+          '  <p class="kn-subtext kn-empty-state__body">' + msg + '</p>' +
+          '  <p style="margin-top:var(--kn-space-2);"><a href="#/jt/07-test" class="kn-btn kn-btn--secondary">Test Checklist</a> <a href="#/jt/proof" class="kn-btn kn-btn--primary">Proof &amp; Artifacts</a></p>' +
+          '</div>';
+        return;
+      }
+      page.innerHTML =
+        '<h1 class="kn-heading">Ship</h1>' +
+        '<div class="kn-ship-unlocked">' +
+        '  <p class="kn-empty-state__title">Project 1 Shipped Successfully.</p>' +
+        '  <p class="kn-subtext kn-empty-state__body">All tests passed and artifact links provided. You are cleared to ship.</p>' +
+        '</div>';
+    }
+
+    function getProofStepStatus() {
+      var prefs = hasStoredPreferences();
+      var digest = loadTodayDigest();
+      var digestDone = digest && Array.isArray(digest.jobIds) && digest.jobIds.length > 0;
+      var statusMap = loadStatusMap();
+      var statusDone = Object.keys(statusMap).length > 0;
+      return [
+        true,
+        prefs,
+        true,
+        prefs,
+        digestDone,
+        statusDone,
+        allTestsPassed(),
+        allArtifactsProvided()
+      ];
+    }
+
+    function renderProofFinal(page) {
+      var artifacts = loadProofArtifacts();
+      var status = getProjectStatus();
+      var steps = getProofStepStatus();
+      var stepLabels = [
+        'Design system & routes',
+        'Landing & Settings',
+        'Job data & dashboard',
+        'Match scoring & filters',
+        'Digest simulation',
+        'Status tracking',
+        'Test checklist (10/10)',
+        'Proof artifacts (3 links)'
+      ];
+
+      var statusClass = 'kn-proof-status-badge--not-started';
+      if (status === 'Shipped') statusClass = 'kn-proof-status-badge--shipped';
+      else if (status === 'In Progress') statusClass = 'kn-proof-status-badge--progress';
+
+      var html = '';
+      html += '<h1 class="kn-heading kn-proof-title">Project 1 — Job Notification Tracker</h1>';
+
+      html += '<p class="kn-status-badge kn-proof-status-badge ' + statusClass + '">' + status + '</p>';
+
+      if (status === 'Shipped') {
+        html += '<p class="kn-proof-shipped-msg">Project 1 Shipped Successfully.</p>';
+      }
+
+      html += '<div class="kn-proof-section">';
+      html += '<h2>A) Step Completion Summary</h2>';
+      html += '<ul class="kn-proof-steps">';
+      stepLabels.forEach(function (label, i) {
+        var done = steps[i];
+        html += '<li><span class="' + (done ? 'kn-proof-step-done' : 'kn-proof-step-pending') + '">' + (done ? 'Completed' : 'Pending') + '</span> ' + label + '</li>';
+      });
+      html += '</ul></div>';
+
+      html += '<div class="kn-proof-section">';
+      html += '<h2>B) Artifact Collection Inputs</h2>';
+      html += '<form id="proof-artifacts-form" class="kn-settings-form">';
+      html += '  <div class="kn-settings-field"><label class="kn-subtext" for="proof-lovable">Lovable Project Link</label>';
+      html += '  <input id="proof-lovable" class="kn-input" type="url" placeholder="https://..." value="' + (artifacts.lovable || '').replace(/"/g, '&quot;') + '" />';
+      html += '  <p id="proof-lovable-err" class="kn-proof-input-error" style="display:none;"></p></div>';
+      html += '  <div class="kn-settings-field"><label class="kn-subtext" for="proof-github">GitHub Repository Link</label>';
+      html += '  <input id="proof-github" class="kn-input" type="url" placeholder="https://github.com/..." value="' + (artifacts.github || '').replace(/"/g, '&quot;') + '" />';
+      html += '  <p id="proof-github-err" class="kn-proof-input-error" style="display:none;"></p></div>';
+      html += '  <div class="kn-settings-field"><label class="kn-subtext" for="proof-deployed">Deployed URL (Vercel or equivalent)</label>';
+      html += '  <input id="proof-deployed" class="kn-input" type="url" placeholder="https://..." value="' + (artifacts.deployed || '').replace(/"/g, '&quot;') + '" />';
+      html += '  <p id="proof-deployed-err" class="kn-proof-input-error" style="display:none;"></p></div>';
+      html += '  <div class="kn-settings-field"><button type="button" class="kn-btn kn-btn--secondary" id="proof-save">Save links</button></div>';
+      html += '</form></div>';
+
+      html += '<div class="kn-proof-section">';
+      html += '<button type="button" class="kn-btn kn-btn--primary" id="proof-copy-submission">Copy Final Submission</button>';
+      html += '</div>';
+
+      page.innerHTML = html;
+
+      function validateAndShow(id, errId) {
+        var val = document.getElementById(id).value.trim();
+        var errEl = document.getElementById(errId);
+        if (!val) {
+          errEl.style.display = 'none';
+          return true;
+        }
+        var ok = isValidUrl(val);
+        errEl.style.display = ok ? 'none' : 'block';
+        errEl.textContent = ok ? '' : 'Enter a valid URL (e.g. https://...)';
+        return ok;
+      }
+
+      function saveFromForm() {
+        var lovable = document.getElementById('proof-lovable').value.trim();
+        var github = document.getElementById('proof-github').value.trim();
+        var deployed = document.getElementById('proof-deployed').value.trim();
+        var allOk = true;
+        if (lovable && !isValidUrl(lovable)) allOk = false;
+        if (github && !isValidUrl(github)) allOk = false;
+        if (deployed && !isValidUrl(deployed)) allOk = false;
+        if (!allOk) return;
+        saveProofArtifacts({ lovable: lovable, github: github, deployed: deployed });
+        render();
+      }
+
+      document.getElementById('proof-lovable').addEventListener('blur', function () { validateAndShow('proof-lovable', 'proof-lovable-err'); });
+      document.getElementById('proof-github').addEventListener('blur', function () { validateAndShow('proof-github', 'proof-github-err'); });
+      document.getElementById('proof-deployed').addEventListener('blur', function () { validateAndShow('proof-deployed', 'proof-deployed-err'); });
+
+      document.getElementById('proof-save').addEventListener('click', function () {
+        validateAndShow('proof-lovable', 'proof-lovable-err');
+        validateAndShow('proof-github', 'proof-github-err');
+        validateAndShow('proof-deployed', 'proof-deployed-err');
+        saveFromForm();
+      });
+
+      document.getElementById('proof-copy-submission').addEventListener('click', function () {
+        var a = loadProofArtifacts();
+        var lines = [
+          '------------------------------------------',
+          'Job Notification Tracker — Final Submission',
+          '',
+          'Lovable Project:',
+          a.lovable || '(not set)',
+          '',
+          'GitHub Repository:',
+          a.github || '(not set)',
+          '',
+          'Live Deployment:',
+          a.deployed || '(not set)',
+          '',
+          'Core Features:',
+          '- Intelligent match scoring',
+          '- Daily digest simulation',
+          '- Status tracking',
+          '- Test checklist enforced',
+          '------------------------------------------'
+        ];
+        var text = lines.join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { showToast('Submission copied to clipboard'); }).catch(function () {});
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast('Submission copied to clipboard'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      });
+    }
+
+    // ---------- Job actions ----------
+
+    function findJobById(jobId) {
+      return (
+        JOBS.find(function (j) {
+          return j.id === jobId;
+        }) || null
+      );
+    }
+
+    function showToast(message) {
+      let el = document.querySelector('.kn-toast');
+      if (!el) {
+        el = document.createElement('div');
+        el.className = 'kn-toast';
+        document.body.appendChild(el);
+      }
+      el.textContent = message;
+      el.style.display = 'block';
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(function () {
+        el.style.display = 'none';
+      }, 2000);
+    }
+
+    function attachJobCardHandlers() {
+      const viewButtons = document.querySelectorAll('[data-action="view"]');
+      const saveButtons = document.querySelectorAll('[data-action="save"]');
+      const applyButtons = document.querySelectorAll('[data-action="apply"]');
+      const statusButtons = document.querySelectorAll('[data-action="status"]');
+
+      viewButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const jobId = this.getAttribute('data-job-id');
+          const job = findJobById(jobId);
+          if (!job) return;
+          alert(
+            job.title +
+              ' at ' +
+              job.company +
+              '\n\nSkills: ' +
+              job.skills.join(', ') +
+              '\n\n' +
+              job.description
+          );
+        });
+      });
+
+      saveButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const jobId = this.getAttribute('data-job-id');
+          const ids = new Set(loadSavedIds());
+          ids.add(jobId);
+          saveSavedIds(Array.from(ids));
+          render();
+        });
+      });
+
+      applyButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const jobId = this.getAttribute('data-job-id');
+          const job = findJobById(jobId);
+          if (!job) return;
+          window.open(job.applyUrl, '_blank');
+        });
+      });
+
+      statusButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const jobId = this.getAttribute('data-job-id');
+          const status = this.getAttribute('data-status');
+          if (!jobId || !status) return;
+          const map = loadStatusMap();
+          map[jobId] = {
+            status: status,
+            changedAt: new Date().toISOString()
+          };
+          saveStatusMap(map);
+          showToast('Status updated: ' + status);
+          render();
+        });
+      });
+    }
+
+    // ---------- Global nav & router ----------
+
+    function render() {
+      var route = getRoute();
+      var page = document.getElementById('page');
+      if (!page) return;
+
+      if (route === '/') {
+        renderLanding(page);
+      } else if (route === '/settings') {
+        renderSettings(page);
+      } else if (route === '/dashboard') {
+        renderDashboard(page);
+      } else if (route === '/saved') {
+        renderSaved(page);
+      } else if (route === '/digest') {
+        renderDigest(page);
+      } else if (route === '/proof') {
+        renderProofFinal(page);
+      } else if (route === '/jt/proof') {
+        renderProofFinal(page);
+      } else if (route === '/jt/07-test') {
+        renderTestChecklist(page);
+      } else if (route === '/jt/08-ship') {
+        renderShip(page);
+      } else {
+        window.location.hash = '#/';
+        return;
+      }
+
+      document.querySelectorAll('.kn-tracker-nav__link').forEach(function (a) {
+        var linkRoute = a.getAttribute('data-route');
+        var active = linkRoute === route || (route === '/proof' && linkRoute === '/jt/proof');
+        a.classList.toggle('active', active);
+      });
+    }
+
+    document.getElementById('nav-toggle').addEventListener('click', function () {
+      var menu = document.getElementById('nav-menu');
+      var open = menu.classList.toggle('open');
+      this.setAttribute('aria-expanded', open);
+    });
+
+    document.querySelectorAll('.kn-tracker-nav__link').forEach(function (a) {
+      a.addEventListener('click', function () {
+        document.getElementById('nav-menu').classList.remove('open');
+      });
+    });
+
+    window.addEventListener('hashchange', render);
+    render();
+  </script>
+</body>
+</html>

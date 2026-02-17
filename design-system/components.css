@@ -1,0 +1,246 @@
+/**
+ * KodNest Premium Build System — Components
+ * Same hover, same radius, no drop shadows, clean focus.
+ */
+
+/* ——— Buttons ——— */
+.kn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--kn-button-height);
+  padding: 0 var(--kn-space-2);
+  font-family: var(--kn-font-sans);
+  font-size: var(--kn-body-size);
+  font-weight: 500;
+  border-radius: var(--kn-radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--kn-transition), border-color var(--kn-transition), color var(--kn-transition);
+}
+
+.kn-btn:focus-visible {
+  outline: 2px solid var(--kn-focus-ring);
+  outline-offset: 2px;
+}
+
+.kn-btn--primary {
+  background: var(--kn-accent);
+  color: var(--kn-background);
+  border-color: var(--kn-accent);
+}
+
+.kn-btn--primary:hover {
+  background: #6d0000;
+  border-color: #6d0000;
+}
+
+.kn-btn--secondary {
+  background: transparent;
+  color: var(--kn-text);
+  border-color: var(--kn-border);
+}
+
+.kn-btn--secondary:hover {
+  border-color: var(--kn-text);
+  color: var(--kn-text);
+}
+
+.kn-btn + .kn-btn {
+  margin-left: var(--kn-space-1);
+}
+
+/* ——— Status Badge ——— */
+.kn-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--kn-space-1) var(--kn-space-2);
+  font-family: var(--kn-font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: var(--kn-radius);
+  border: 1px solid var(--kn-border);
+  background: var(--kn-background);
+  color: var(--kn-text);
+}
+
+.kn-badge--shipped {
+  border-color: var(--kn-success);
+  color: var(--kn-success);
+}
+
+.kn-badge--progress {
+  border-color: var(--kn-warning);
+  color: var(--kn-warning);
+}
+
+.kn-badge--not-started {
+  color: var(--kn-text);
+}
+
+/* ——— Inputs ——— */
+.kn-input {
+  width: 100%;
+  height: var(--kn-input-height);
+  padding: 0 var(--kn-space-2);
+  font-family: var(--kn-font-sans);
+  font-size: var(--kn-body-size);
+  color: var(--kn-text);
+  background: var(--kn-background);
+  border: 1px solid var(--kn-border);
+  border-radius: var(--kn-radius);
+  transition: border-color var(--kn-transition);
+}
+
+.kn-input::placeholder {
+  color: var(--kn-text);
+  opacity: 0.6;
+}
+
+.kn-input:hover {
+  border-color: rgba(17, 17, 17, 0.2);
+}
+
+.kn-input:focus {
+  border-color: var(--kn-focus-ring);
+  outline: none;
+}
+
+.kn-input:focus-visible {
+  outline: 2px solid var(--kn-focus-ring);
+  outline-offset: 2px;
+}
+
+.kn-textarea {
+  min-height: 100px;
+  padding: var(--kn-space-2);
+  resize: vertical;
+}
+
+/* ——— Cards ——— */
+.kn-card {
+  padding: var(--kn-space-3);
+  border: 1px solid var(--kn-border);
+  border-radius: var(--kn-radius);
+  background: var(--kn-background);
+}
+
+.kn-card + .kn-card {
+  margin-top: var(--kn-space-2);
+}
+
+/* ——— Secondary Panel: step explanation, prompt box, actions ——— */
+.kn-panel__section {
+  margin-bottom: var(--kn-space-3);
+}
+
+.kn-panel__section-title {
+  font-family: var(--kn-font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0 0 var(--kn-space-1);
+  color: var(--kn-text);
+}
+
+.kn-panel__explanation {
+  font-size: var(--kn-body-size);
+  line-height: var(--kn-body-line);
+  margin: 0 0 var(--kn-space-2);
+  color: var(--kn-text);
+}
+
+.kn-prompt-box {
+  width: 100%;
+  min-height: 80px;
+  padding: var(--kn-space-2);
+  font-family: var(--kn-font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--kn-text);
+  background: var(--kn-background);
+  border: 1px solid var(--kn-border);
+  border-radius: var(--kn-radius);
+  resize: vertical;
+  transition: border-color var(--kn-transition);
+}
+
+.kn-prompt-box:focus {
+  border-color: var(--kn-focus-ring);
+  outline: none;
+}
+
+.kn-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kn-space-1);
+  margin-top: var(--kn-space-2);
+}
+
+/* ——— Proof Footer checklist ——— */
+.kn-proof-item {
+  display: flex;
+  align-items: center;
+  gap: var(--kn-space-1);
+  font-family: var(--kn-font-sans);
+  font-size: var(--kn-body-size);
+  color: var(--kn-text);
+}
+
+.kn-proof-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--kn-border);
+  border-radius: var(--kn-radius);
+  accent-color: var(--kn-accent);
+  cursor: pointer;
+}
+
+.kn-proof-item label {
+  cursor: pointer;
+}
+
+/* ——— Error & Empty states ——— */
+.kn-error-box {
+  padding: var(--kn-space-2) var(--kn-space-3);
+  border: 1px solid var(--kn-accent);
+  border-radius: var(--kn-radius);
+  background: var(--kn-background);
+}
+
+.kn-error-box__title {
+  font-weight: 600;
+  margin: 0 0 var(--kn-space-1);
+  color: var(--kn-text);
+}
+
+.kn-error-box__message {
+  margin: 0 0 var(--kn-space-1);
+  font-size: var(--kn-body-size);
+  line-height: var(--kn-body-line);
+}
+
+.kn-error-box__fix {
+  margin: 0;
+  font-size: var(--kn-body-size);
+  line-height: var(--kn-body-line);
+  color: var(--kn-text);
+}
+
+.kn-empty-state {
+  padding: var(--kn-space-4);
+  text-align: center;
+  border: 1px solid var(--kn-border);
+  border-radius: var(--kn-radius);
+}
+
+.kn-empty-state__title {
+  font-family: var(--kn-font-sans);
+  font-size: var(--kn-body-size);
+  font-weight: 500;
+  margin: 0 0 var(--kn-space-1);
+  color: var(--kn-text);
+}
+
+.kn-empty-state__action {
+  margin-top: var(--kn-space-2);
+}

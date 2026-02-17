@@ -1,0 +1,107 @@
+/* Layout specific styles */
+
+.kn-app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Top Bar */
+.kn-topbar {
+    height: var(--kn-topbar-height);
+    border-bottom: 1px solid var(--kn-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--kn-space-3);
+    background: #fff;
+}
+
+.kn-logo {
+    font-family: var(--kn-font-serif);
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: var(--kn-text);
+}
+
+.kn-progress {
+    font-size: 0.875rem;
+    color: var(--kn-text-muted);
+}
+
+.kn-status-badge {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 99px;
+    background: var(--kn-background);
+    color: var(--kn-text);
+    border: 1px solid var(--kn-border);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Context Header */
+.kn-context-header {
+    padding: var(--kn-context-header-padding);
+    border-bottom: 1px solid var(--kn-border);
+    background: var(--kn-background);
+}
+
+.kn-context-title {
+    font-family: var(--kn-font-serif);
+    font-size: var(--kn-heading-size);
+    margin-bottom: var(--kn-space-1);
+}
+
+.kn-context-subtitle {
+    color: var(--kn-text-muted);
+    font-size: var(--kn-body-size);
+    opacity: 0.8;
+}
+
+/* Main Area */
+.kn-main {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    /* Prevent scrolling on main container, scroll inside areas instead */
+    height: calc(100vh - var(--kn-topbar-height) - 140px);
+    /* Approx height minus header/footer */
+}
+
+.kn-workspace {
+    flex: 0 0 70%;
+    padding: var(--kn-space-4);
+    background: #fff;
+    border-right: 1px solid var(--kn-border);
+    overflow-y: auto;
+}
+
+.kn-panel {
+    flex: 0 0 30%;
+    padding: var(--kn-space-3);
+    background: var(--kn-background);
+    overflow-y: auto;
+}
+
+/* Proof Footer */
+.kn-proof-footer {
+    min-height: var(--kn-footer-min-height);
+    border-top: 1px solid var(--kn-border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 var(--kn-space-4);
+}
+
+.kn-checklist {
+    display: flex;
+    gap: var(--kn-space-4);
+}
+
+.kn-check-item {
+    display: flex;
+    align-items: center;
+    gap: var(--kn-space-1);
+    font-size: 0.875rem;
+}

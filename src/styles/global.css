@@ -1,0 +1,87 @@
+/* Global Reset & Base Styles */
+
+@import './tokens.css';
+@import './layout.css';
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--kn-background);
+    color: var(--kn-text);
+    font-family: var(--kn-font-sans);
+    font-size: var(--kn-body-size);
+    line-height: var(--kn-body-line);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--kn-font-serif);
+    font-weight: var(--kn-heading-weight);
+    line-height: var(--kn-heading-line);
+    letter-spacing: var(--kn-heading-spacing);
+    margin-bottom: var(--kn-space-2);
+}
+
+p {
+    max-width: var(--kn-text-max-width);
+    margin-bottom: var(--kn-space-2);
+}
+
+a {
+    color: var(--kn-accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--kn-transition);
+}
+
+a:hover {
+    border-bottom-color: var(--kn-accent);
+}
+
+/* Utility Classes based on Design System */
+
+.kn-heading {
+    font-size: var(--kn-heading-size);
+}
+
+.kn-text-block {
+    max-width: var(--kn-text-max-width);
+}
+
+/* Layout Utilities */
+.kn-container {
+    max-width: var(--kn-content-max-width);
+    margin: 0 auto;
+    padding: 0 var(--kn-space-3);
+}
+
+/* Scrollbar styling for a cleaner look */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--kn-border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ccc;
+}

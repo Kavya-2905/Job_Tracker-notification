@@ -1,0 +1,90 @@
+/**
+ * KodNest Premium Build System — Global Layout
+ * [Top Bar] → [Context Header] → [Primary Workspace + Secondary Panel] → [Proof Footer]
+ */
+
+.kn-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ——— Top Bar ——— */
+.kn-topbar {
+  height: var(--kn-topbar-height);
+  padding: 0 var(--kn-space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--kn-border);
+  background: var(--kn-background);
+  flex-shrink: 0;
+}
+
+.kn-topbar__project {
+  font-family: var(--kn-font-sans);
+  font-size: var(--kn-body-size);
+  font-weight: 500;
+  color: var(--kn-text);
+}
+
+.kn-topbar__progress {
+  font-family: var(--kn-font-sans);
+  font-size: var(--kn-body-size);
+  color: var(--kn-text);
+}
+
+.kn-topbar__status {
+  /* Badge styled in components */
+}
+
+/* ——— Context Header ——— */
+.kn-context-header {
+  padding: var(--kn-context-header-padding);
+  padding-left: var(--kn-space-3);
+  padding-right: var(--kn-space-3);
+  flex-shrink: 0;
+}
+
+.kn-context-header .kn-heading {
+  margin-bottom: var(--kn-space-1);
+}
+
+/* ——— Main: Workspace + Panel ——— */
+.kn-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: var(--kn-workspace-ratio) var(--kn-panel-ratio);
+  max-width: var(--kn-content-max-width);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--kn-space-3) var(--kn-space-4);
+  gap: var(--kn-space-4);
+  min-height: 0;
+}
+
+.kn-workspace {
+  min-width: 0;
+}
+
+.kn-panel {
+  min-width: 0;
+}
+
+/* ——— Proof Footer ——— */
+.kn-proof-footer {
+  min-height: var(--kn-footer-min-height);
+  padding: var(--kn-space-2) var(--kn-space-3);
+  border-top: 1px solid var(--kn-border);
+  background: var(--kn-background);
+  flex-shrink: 0;
+}
+
+.kn-proof-footer__checklist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kn-space-3);
+  align-items: center;
+  max-width: var(--kn-content-max-width);
+  margin: 0 auto;
+}

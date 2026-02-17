@@ -1,0 +1,114 @@
+/**
+ * Job Notification Tracker — Top navigation
+ * KodNest Premium Build System: off-white, deep red active underline, calm spacing.
+ */
+
+.kn-tracker-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--kn-space-2);
+  min-height: var(--kn-topbar-height);
+  padding: 0 var(--kn-space-3);
+  border-bottom: 1px solid var(--kn-border);
+  background: var(--kn-background);
+}
+
+.kn-tracker-nav__brand {
+  font-family: var(--kn-font-sans);
+  font-size: var(--kn-body-size);
+  font-weight: 500;
+  color: var(--kn-text);
+  text-decoration: none;
+  transition: color var(--kn-transition);
+}
+
+.kn-tracker-nav__brand:hover {
+  color: var(--kn-accent);
+}
+
+/* Desktop: horizontal links */
+.kn-tracker-nav__menu {
+  display: flex;
+  align-items: center;
+  gap: var(--kn-space-3);
+}
+
+.kn-tracker-nav__link {
+  font-family: var(--kn-font-sans);
+  font-size: var(--kn-body-size);
+  font-weight: 500;
+  color: var(--kn-text);
+  text-decoration: none;
+  padding: var(--kn-space-1) 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--kn-transition), color var(--kn-transition);
+}
+
+.kn-tracker-nav__link:hover {
+  color: var(--kn-accent);
+}
+
+.kn-tracker-nav__link--active {
+  color: var(--kn-accent);
+  border-bottom-color: var(--kn-accent);
+}
+
+/* Hamburger: hidden on desktop */
+.kn-tracker-nav__toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--kn-border);
+  border-radius: var(--kn-radius);
+  background: var(--kn-background);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--kn-transition);
+}
+
+.kn-tracker-nav__toggle:hover {
+  border-color: var(--kn-text);
+}
+
+.kn-tracker-nav__toggle-icon {
+  width: 20px;
+  height: 2px;
+  background: var(--kn-text);
+  box-shadow: 0 -6px 0 var(--kn-text), 0 6px 0 var(--kn-text);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .kn-tracker-nav__toggle {
+    display: flex;
+  }
+
+  .kn-tracker-nav__menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--kn-space-2) 0;
+    border-top: 1px solid var(--kn-border);
+    margin-top: var(--kn-space-1);
+  }
+
+  .kn-tracker-nav__menu--open {
+    display: flex;
+  }
+
+  .kn-tracker-nav__link {
+    padding: var(--kn-space-2);
+    border-bottom: none;
+    border-left: 3px solid transparent;
+  }
+
+  .kn-tracker-nav__link--active {
+    border-left-color: var(--kn-accent);
+    border-bottom-color: transparent;
+  }
+}

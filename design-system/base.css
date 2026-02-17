@@ -1,0 +1,60 @@
+/**
+ * KodNest Premium Build System — Base & Typography
+ * Clean, confident, no decorative fonts or random sizes.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--kn-background);
+  color: var(--kn-text);
+  font-family: var(--kn-font-sans);
+  font-size: var(--kn-body-size);
+  line-height: var(--kn-body-line);
+}
+
+/* Text blocks: max 720px, generous line-height */
+.kn-text-block {
+  max-width: var(--kn-text-max-width);
+  font-size: var(--kn-body-size-lg);
+  line-height: var(--kn-body-line-lg);
+}
+
+/* Headings — serif, large, generous spacing */
+.kn-heading {
+  font-family: var(--kn-font-serif);
+  font-size: var(--kn-heading-size);
+  font-weight: var(--kn-heading-weight);
+  line-height: var(--kn-heading-line);
+  letter-spacing: var(--kn-heading-spacing);
+  margin: 0 0 var(--kn-space-2);
+}
+
+.kn-heading + .kn-subtext {
+  margin-top: calc(-1 * var(--kn-space-1));
+  margin-bottom: 0;
+}
+
+.kn-subtext {
+  font-family: var(--kn-font-sans);
+  font-size: var(--kn-body-size);
+  line-height: var(--kn-body-line);
+  color: var(--kn-text);
+  margin: 0;
+}
+
+/* Focus state — clear, consistent */
+:focus-visible {
+  outline: 2px solid var(--kn-focus-ring);
+  outline-offset: 2px;
+}
